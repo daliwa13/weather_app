@@ -1,6 +1,19 @@
-const apiKey = "a67d1a451bf20323a7f2f6c6059e6e25";
+let apiKey = window.__WEATHER_API_KEY;
 const apiUrl = "https://api.openweathermap.org/data/2.5/weather?&units=metric";
-//              https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&appid=a67d1a451bf20323a7f2f6c6059e6e25
+
+function ensureApiKey() {
+    if (apiKey && apiKey !== "YOUR_API_KEY_HERE") {
+        return;
+    }
+
+    // Ask the user for an API key when not provided.
+    const userKey = prompt("Enter your OpenWeather API key:");
+    if (!userKey) {
+        alert("API key is required to fetch weather data.");
+        throw new Error("Missing OpenWeather API key");
+    }
+    apiKey = userKey.trim();
+}
 
 const searchBox = document.querySelector(".search input");
 const searchBtn = document.querySelector(".search button");
@@ -17,10 +30,13 @@ window.addEventListener("load", () => {
 
             checkWeatherByCoords(lat, long);
         });
+    } else {
+        alert("Geolocation is not supported by this browser.");
     }
 });
 
 async function checkWeatherByCoords(lat, long) {
+    ensureApiKey();
     const response = await fetch(apiUrl + `&lat=${lat}&lon=${long}` + `&appid=${apiKey}`);
 
     if (response.status == 404) {
@@ -33,6 +49,7 @@ async function checkWeatherByCoords(lat, long) {
 };
 
 async function checkWeatherbyCity(city) {
+    ensureApiKey();
     const response = await fetch(apiUrl + `&q=${city}` + `&appid=${apiKey}`);
 
     if (response.status == 404) {

@@ -17,7 +17,7 @@
             <p>City not found</p>
         </div>
         <div class="weather">
-            <img src="images/rain.png" class="weather-icon">
+            <img src="https://openweathermap.org/img/wn/10d@2x.png" class="weather-icon">
             <p class="weather-icon-description">Light rain</p>
             <h1 class="temp">22°C</h1>
             <h2 class="city">Hamburg</h2>
@@ -40,6 +40,10 @@
         </div>
     </div>
 
+    <script id="API_KEY">
+        // Optional: preset your OpenWeather API key here; if left as is, the app will prompt at runtime.
+        window.__WEATHER_API_KEY = "YOUR_API_KEY_HERE";
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
